@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وب‌سایت رسمی</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;overflow:hidden}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;transition:opacity 0.3s;}
+.hidden{opacity:0;visibility:hidden;transition:opacity 0.3s;}
+button{
+  font-size:clamp(18px,4.5vw,28px);
+  padding:1rem 1.25rem;border-radius:16px;border:none;
+  background:#fff;color:#000;font-weight:700;cursor:pointer;
+  margin-top:20px;
+}
+.face{position:fixed;inset:0;display:grid;place-items:center;background:#000;opacity:0;transition:opacity .05s}
+.face.show{opacity:1}
+.face-inner{transform:scale(0.5);opacity:0;transition:transform .05s linear, opacity .05s linear}
+.face-inner.show{
+  transform:scale(1.2);
+  opacity:1;
+  animation:shake .25s linear 15;
+}
+.flash-screen{position:fixed;inset:0;background:#ff0000;opacity:0;pointer-events:none;animation:flash 0.05s steps(1,end) 60}
+@keyframes shake{
+  0%{transform:translate(0,0) scale(1.2)}
+  20%{transform:translate(12px,-12px) scale(1.2)}
+  40%{transform:translate(-12px,12px) scale(1.2)}
+  60%{transform:translate(12px,12px) scale(1.2)}
+  80%{transform:translate(-12px,-12px) scale(1.2)}
+  100%{transform:translate(0,0) scale(1.2)}
+}
+@keyframes flash{50%{opacity:1}}
+svg{width:min(92vw,920px);height:auto;filter:drop-shadow(0 0 100px rgba(255,0,0,0.95))}
+</style>
+</head>
+<body>
+
+<main class="screen" id="intro">
+  <h1>به وب‌سایت رسمی خوش آمدید</h1>
+  <p>برای ادامه، روی «تأیید» کلیک کنید</p>
+  <button id="startBtn">تأیید</button>
+</main>
+
+<section class="face" id="face">
+  <div class="face-inner" id="faceInner">
+    <svg viewBox="0 0 512 512">
+      <circle cx="256" cy="256" r="230" fill="red"/>
+      <ellipse cx="166" cy="210" rx="70" ry="55" fill="#000"/>
+      <ellipse cx="346" cy="210" rx="70" ry="55" fill="#000"/>
+      <circle cx="166" cy="210" r="16" fill="#f00"/>
+      <circle cx="346" cy="210" r="16" fill="#f00"/>
+      <path d="M120 330 Q256 450 392 330 Q350 360 256 360 Q162 360 120 330Z" fill="#000"/>
+    </svg>
+  </div>
+</section>
+
+<div class="flash-screen" id="flashScreen"></div>
+
+<script>
+const intro = document.getElementById('intro');
+const face = document.getElementById('face');
+const faceInner = document.getElementById('faceInner');
+const startBtn = document.getElementById('startBtn');
+const flashScreen = document.getElementById('flashScreen');
+
+function vibrate(){
+  try{navigator.vibrate([100,50,100,200,50,150])}catch(e){}
+}
+
+function jumpScare(){
+  face.offsetHeight; // force reflow
+  face.classList.add('show');
+  faceInner.classList.add('show');
+  flashScreen.style.opacity = '1';
+  vibrate();
+  // بعد از 3 ثانیه فلش رو کم می‌کنیم
+  setTimeout(()=>flashScreen.style.opacity='0',3000);
+}
+
+startBtn.addEventListener('click', () => {
+  intro.classList.add('hidden');
+  setTimeout(jumpScare, 200);
+});
+</script>
+
+</body>
+</html>
